@@ -277,6 +277,118 @@ function CategoryCard({ icon, title, eyebrow, description, examples, accent }) {
   )
 }
 
+function LiveAppCard({ name, description, url, buttonText, category, icon }) {
+  return (
+    <a
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group relative block overflow-hidden rounded-2xl border border-emerald-700/30 bg-gradient-to-b from-emerald-950/30 via-purple-950/40 to-slate-950/70 p-8 backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-emerald-400/50"
+    >
+      <div
+        className="absolute -right-20 -top-20 h-48 w-48 rounded-full bg-emerald-500 opacity-25 blur-3xl transition duration-500 group-hover:opacity-50"
+        aria-hidden="true"
+      />
+      <div
+        className="absolute -bottom-16 -left-16 h-40 w-40 rounded-full bg-emerald-400/20 blur-3xl transition duration-500 group-hover:opacity-70"
+        aria-hidden="true"
+      />
+      <div className="relative">
+        <div className="mb-6 flex items-start justify-between gap-4">
+          <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-700 to-emerald-950 text-emerald-200 ring-1 ring-emerald-400/40 transition group-hover:ring-emerald-300/70">
+            {icon}
+          </div>
+          <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-900/30 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-emerald-200">
+            <span className="relative flex h-1.5 w-1.5">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-300" />
+            </span>
+            Live now
+          </div>
+        </div>
+        <div className="text-xs font-semibold uppercase tracking-[0.22em] text-emerald-300/80">
+          {category}
+        </div>
+        <h3 className="mt-2 font-display text-2xl font-semibold text-white">
+          {name}
+        </h3>
+        <p className="mt-3 text-sm leading-relaxed text-purple-200/80">
+          {description}
+        </p>
+        <div className="mt-7 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-emerald-400 to-emerald-600 px-5 py-2.5 text-sm font-semibold text-emerald-950 shadow-lg shadow-emerald-500/20 transition group-hover:shadow-emerald-400/40">
+          {buttonText}
+        </div>
+      </div>
+    </a>
+  )
+}
+
+function LiveApps() {
+  const liveApps = [
+    {
+      name: "Nature's Remedies",
+      description:
+        'Discover herbal remedies and wellness rituals for your health concerns. Powered by AI.',
+      url: 'https://herbal-remedy-finder.onrender.com',
+      buttonText: 'Explore Now →',
+      category: 'Family & Wellness',
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" className="h-6 w-6">
+          <path
+            d="M12 21c0-5 3-8 8-9-1 5-4 8-8 9z"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M12 21c0-5-3-8-8-9 1 5 4 8 8 9z"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M12 21V9"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+          />
+          <path
+            d="M12 9c0-3 2-5 5-5 0 3-2 5-5 5z"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinejoin="round"
+          />
+        </svg>
+      ),
+    },
+  ]
+
+  return (
+    <div className="mt-24 sm:mt-28">
+      <div className="mx-auto max-w-2xl text-center">
+        <div className="mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] text-emerald-300">
+          <span className="h-px w-8 bg-emerald-400/50" />
+          Live now
+          <span className="h-px w-8 bg-emerald-400/50" />
+        </div>
+        <h3 className="font-display text-3xl font-semibold leading-tight text-white sm:text-4xl">
+          Available <span className="text-gradient-gold">today</span>.
+        </h3>
+        <p className="mt-4 text-base text-purple-200/75">
+          Our first apps are already in the wild. Try them, share them, and tell
+          us what you'd love to see next.
+        </p>
+      </div>
+
+      <div className="mx-auto mt-12 grid max-w-5xl gap-6 sm:gap-8 md:grid-cols-2">
+        {liveApps.map((app) => (
+          <LiveAppCard key={app.name} {...app} />
+        ))}
+      </div>
+    </div>
+  )
+}
+
 function Apps() {
   const categories = [
     {
@@ -352,6 +464,8 @@ function Apps() {
             <CategoryCard key={c.title} {...c} />
           ))}
         </div>
+
+        <LiveApps />
       </div>
     </section>
   )
